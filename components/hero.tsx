@@ -1,53 +1,73 @@
-import { Button } from '@/components/ui/button';
-import { Sparkles } from 'lucide-react';
-
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 px-4 py-20"
+      className="group relative z-0 flex min-h-0 items-center justify-center overflow-x-hidden bg-cover bg-center bg-no-repeat px-4 pb-5 pt-4 md:min-h-[calc(100vh-200px)] md:px-4 md:pb-0 md:pt-0"
+      style={{
+        backgroundImage: "url('/ucaklar.png')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
     >
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-        <div className="absolute bottom-20 left-10 w-72 h-72 bg-cyan-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style={{ animationDelay: '2s' }}></div>
-      </div>
+      <div className="absolute inset-0 bg-black/30" />
 
-      <div className="relative max-w-4xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-blue-100 rounded-full">
-          <Sparkles className="w-4 h-4 text-blue-600" />
-          <span className="text-sm font-semibold text-blue-600">Your Smile, Our Passion</span>
+      <div className="relative z-10 w-full max-w-4xl mx-auto text-center">
+        <div className="mb-3 mt-0 flex w-full flex-col items-center text-center md:-mt-[40px] md:mb-44">
+          <h2 className="relative z-10 w-full text-center text-3xl font-black tracking-tight text-white drop-shadow-[0_8px_24px_rgba(15,23,42,0.65)] [line-height:1.08] sm:text-4xl md:whitespace-nowrap md:text-6xl md:leading-[0.95] lg:text-7xl">
+            MAGNAHILL DENTAL CLINIC
+          </h2>
+          <p className="mt-1.5 inline-block rounded-lg bg-slate-900/35 px-2.5 py-0.5 text-sm font-medium text-white backdrop-blur-[1px] drop-shadow-[0_2px_8px_rgba(15,23,42,0.8)] md:mt-2 md:px-3 md:py-1 md:text-lg">
+            İstanbul, Türkiye
+          </p>
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-bold text-slate-900 mb-6 text-balance">
-          Achieve Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Perfect Smile</span>
-        </h1>
-
-        <p className="text-xl md:text-2xl text-slate-600 mb-8 text-balance">
-          Experience world-class dental care with our expert team. From cosmetic enhancements to comprehensive treatments, we're here to transform your smile.
+        <p className="mx-auto mb-3 mt-1 max-w-5xl translate-y-0 rounded-lg bg-slate-900/35 px-3 py-2 text-xs leading-snug text-white backdrop-blur-[1px] drop-shadow-[0_2px_10px_rgba(15,23,42,0.8)] md:mb-8 md:mt-[80px] md:translate-y-[110px] md:rounded-xl md:px-4 md:py-3 md:text-2xl md:leading-normal">
+          Experience world-class dental care with our expert team.
+          <br className="hidden md:inline" />
+          <span className="md:hidden"> </span>
+          From cosmetic enhancements to comprehensive treatments, we're here to transform your smile.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
-            <a href="#contact">Book Your Appointment</a>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="border-slate-300">
-            <a href="#services">Explore Services</a>
-          </Button>
-        </div>
-
-        <div className="mt-12 grid grid-cols-3 gap-6 max-w-2xl mx-auto">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600">15+</div>
-            <p className="text-slate-600 text-sm">Years Experience</p>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600">5000+</div>
-            <p className="text-slate-600 text-sm">Happy Patients</p>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600">98%</div>
-            <p className="text-slate-600 text-sm">Satisfaction Rate</p>
-          </div>
+        <div className="mx-auto mt-2 grid w-full max-w-xl grid-cols-3 gap-1 md:mt-[138px] md:max-w-2xl md:gap-6">
+          <button
+            type="button"
+            className="group flex appearance-none cursor-pointer touch-manipulation flex-row items-center justify-center gap-1 rounded-md border-0 bg-slate-900/35 px-1.5 py-1 text-center backdrop-blur-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 md:block md:cursor-default md:rounded-xl md:px-3 md:py-2"
+          >
+            <div className="text-sm font-bold text-white drop-shadow-[0_2px_10px_rgba(15,23,42,0.75)] transition-transform duration-300 group-hover:scale-110 group-active:scale-110 group-focus-within:scale-110 md:text-3xl">
+              7+
+            </div>
+            <p className="text-[9px] font-medium leading-tight text-white drop-shadow-[0_2px_8px_rgba(15,23,42,0.8)] transition-transform duration-300 group-hover:scale-105 group-active:scale-105 group-focus-within:scale-105 md:text-sm md:leading-normal">
+              <span className="md:hidden">Years Exp.</span>
+              <span className="hidden md:inline">Years Experience</span>
+            </p>
+          </button>
+          <button
+            type="button"
+            className="group flex appearance-none cursor-pointer touch-manipulation flex-col items-center justify-center gap-1 rounded-md border-0 bg-slate-900/35 px-1.5 py-1 text-center backdrop-blur-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 md:block md:cursor-default md:rounded-xl md:px-3 md:py-2"
+          >
+            <div className="text-sm font-bold text-white drop-shadow-[0_2px_10px_rgba(15,23,42,0.75)] transition-transform duration-300 group-hover:scale-110 group-active:scale-110 group-focus-within:scale-110 md:text-3xl">
+              8000+
+            </div>
+            <p className="text-[9px] font-medium leading-tight text-white drop-shadow-[0_2px_8px_rgba(15,23,42,0.8)] transition-transform duration-300 group-hover:scale-105 group-active:scale-105 group-focus-within:scale-105 md:text-sm md:leading-normal">
+              <span className="md:hidden">Patients</span>
+              <span className="hidden md:inline">Happy Patients</span>
+            </p>
+          </button>
+          <button
+            type="button"
+            className="group flex appearance-none cursor-pointer touch-manipulation flex-row items-center justify-center gap-1 rounded-md border-0 bg-slate-900/35 px-1.5 py-1 text-center backdrop-blur-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 md:block md:cursor-default md:rounded-xl md:px-3 md:py-2"
+          >
+            <div className="text-sm font-bold text-white drop-shadow-[0_2px_10px_rgba(15,23,42,0.75)] transition-transform duration-300 group-hover:scale-110 group-active:scale-110 group-focus-within:scale-110 md:text-3xl">
+              98%
+            </div>
+            <p className="text-[9px] font-medium leading-tight text-white drop-shadow-[0_2px_8px_rgba(15,23,42,0.8)] transition-transform duration-300 group-hover:scale-105 group-active:scale-105 group-focus-within:scale-105 md:text-sm md:leading-normal">
+              <span className="md:hidden">Satisfaction</span>
+              <span className="hidden md:inline">Satisfaction Rate</span>
+            </p>
+            <p className="mt-1 hidden text-xs text-white/90 drop-shadow-[0_2px_8px_rgba(15,23,42,0.8)] transition-transform duration-300 group-hover:scale-105 group-active:scale-105 group-focus-within:scale-105 md:block">
+              (Google Comments)
+            </p>
+          </button>
         </div>
       </div>
     </section>

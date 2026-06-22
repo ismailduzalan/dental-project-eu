@@ -134,11 +134,13 @@ function Carousel({
 
 function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
   const { carouselRef, orientation } = useCarousel()
+  const isFullHeight =
+    typeof className === 'string' && /\bh-(?:full|auto|\[)/.test(className)
 
   return (
     <div
       ref={carouselRef}
-      className="overflow-hidden"
+      className={cn('overflow-hidden', isFullHeight && 'h-full')}
       data-slot="carousel-content"
     >
       <div

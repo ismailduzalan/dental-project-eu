@@ -1,69 +1,121 @@
+'use client';
+
+import Image from 'next/image';
+import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Crown, Sparkles, Shield, Smile, Activity, Gem, Users } from 'lucide-react';
+import { WHATSAPP_LINK } from '@/lib/whatsapp';
 
 const servicesWithPricing = [
   {
     icon: Crown,
+    imageSrc: '/dentalimplantlogo.png',
+    cardBackgroundSrc: '/implant3.jpeg',
     title: 'Dental Implants',
-    description: 'Transform your smile with state-of-the-art dental implants. Our expert team uses the latest implant technology to provide you with a permanent, natural-looking solution for missing teeth. Each implant is custom-designed to match your jaw structure perfectly. With proper care, implants can last a lifetime, making them one of the most durable tooth replacement options available.',
-    price: '$1,500 - $2,000',
-    priceNote: 'per implant',
+    description: 'Transform your smile with advanced dental implants that look and feel natural. Each implant is planned to match your jaw structure for long-lasting comfort and durability.',
+    priceOptions: [
+      { label: 'Turkish Dental Implant', price: '190 €' },
+      { label: 'Swiss or Korean Dental Implant (Osstem)', price: '280 €' },
+      { label: 'German Dental Implant (Astra)', price: '500 €' },
+    ],
+    priceNote: 'The cost approved for your planned treatment is fixed; no additional fees or hidden costs will be applied throughout the process.',
     color: 'from-blue-500 to-blue-600',
   },
   {
     icon: Sparkles,
-    title: 'Zirconia Crowns',
-    description: 'Experience superior durability and aesthetics with premium zirconia crowns. These tooth-colored restorations blend seamlessly with your natural teeth while providing exceptional strength and longevity. Zirconia is biocompatible, hypoallergenic, and resistant to staining. Perfect for visible teeth that require both beauty and durability, zirconia crowns offer a lifetime solution.',
-    price: '$800 - $1,200',
-    priceNote: 'per crown',
+    imageSrc: '/zirkonyumlogo.png',
+    cardBackgroundSrc: '/card_zirconium.png',
+    title: 'Zirconium Crown',
+    description: 'Choose premium zirconia crowns for a strong, natural-looking restoration. They are stain-resistant, biocompatible, and ideal for visible teeth that need both beauty and durability.',
+    priceOptions: [
+      { label: '', price: '190 €' },
+    ],
+    priceNote: 'The cost approved for your planned treatment is fixed; no additional fees or hidden costs will be applied throughout the process.',
     color: 'from-cyan-500 to-cyan-600',
   },
   {
     icon: Gem,
-    title: 'Porcelain Veneers',
-    description: 'Achieve the smile of your dreams with custom-designed porcelain veneers. These ultra-thin shells are bonded to your teeth to correct discoloration, gaps, chips, and misalignment. Porcelain veneers are stain-resistant, durable, and provide a natural appearance. Our cosmetic specialists carefully design each veneer to complement your facial features and create your ideal smile.',
-    price: '$600 - $900',
-    priceNote: 'per tooth',
+    imageSrc: '/porselenlogo.png',
+    cardBackgroundSrc: '/porselenn.jpeg',
+    title: 'Porcelain Crown',
+    description: 'Get a brighter, more balanced smile with custom porcelain veneers. These ultra-thin restorations correct chips, gaps, and discoloration while keeping a natural appearance.',
+    priceOptions: [
+      { label: '', price: '150 €' },
+    ],
+    priceNote: 'The cost approved for your planned treatment is fixed; no additional fees or hidden costs will be applied throughout the process.',
     color: 'from-purple-500 to-purple-600',
   },
   {
     icon: Smile,
-    title: 'Smile Design (Digital Smile Planning)',
-    description: 'Create your perfect smile with our advanced digital smile design technology. Using 3D imaging and AI-assisted planning, we design your ideal smile based on your facial proportions, personality, and preferences. Before any treatment begins, you\'ll see exactly what your new smile will look like. This comprehensive approach ensures results that exceed your expectations and enhance your natural beauty.',
-    price: '$2,500 - $5,000',
-    priceNote: 'per full design',
+    imageSrc: '/gulustasarimi2.png',
+    cardBackgroundSrc: '/laminatee.png',
+    title: 'Laminate Crown',
+    description: 'We redesign the shape, color, and alignment of your teeth with minimal intervention. Achieve a natural and lasting whiteness with ultra-thin porcelain veneers that preserve your natural tooth structure.',
+    priceOptions: [
+      { label: '', price: '290 €' },
+    ],
+    priceNote: 'The cost approved for your planned treatment is fixed; no additional fees or hidden costs will be applied throughout the process.',
     color: 'from-pink-500 to-pink-600',
   },
   {
+    icon: Shield,
+    imageSrc: '/DentalFilling.png',
+    cardBackgroundSrc: '/frfr.jpeg',
+    title: 'Dental Filling',
+    description: 'Restore decayed or damaged teeth with aesthetic, durable dental fillings that preserve your natural structure and prevent further problems.',
+    priceOptions: [
+      { label: '', price: '90 €' },
+    ],
+    priceNote: 'The cost approved for your planned treatment is fixed; no additional fees or hidden costs will be applied throughout the process.',
+    color: 'from-emerald-500 to-teal-600',
+  },
+  {
     icon: Activity,
+    imageSrc: '/rootkanallogo.png',
+    cardBackgroundSrc: '/rootcanal_card.jpg',
     title: 'Root Canal Treatment',
-    description: 'Save your natural tooth with modern root canal therapy. This painless procedure removes infected or inflamed pulp tissue, disinfects the canal system, and seals the tooth to prevent future infection. Our endodontic specialists use advanced rotary instruments and rotational techniques for precision and efficiency. Root canal treatment has a 95%+ success rate and allows you to keep your natural tooth for years to come.',
-    price: '$700 - $1,200',
-    priceNote: 'per tooth',
+    description: 'Save your natural tooth with modern and comfortable root canal treatment. We clean and seal the canals precisely to stop infection and protect your tooth for years.',
+    priceOptions: [
+      { label: '', price: '190 €' },
+      
+    ],
+    priceNote: 'The cost approved for your planned treatment is fixed; no additional fees or hidden costs will be applied throughout the process.',
     color: 'from-orange-500 to-orange-600',
   },
   {
-    icon: Shield,
-    title: 'General Dentistry',
-    description: 'Maintain optimal oral health with our comprehensive general dentistry services. From routine cleanings and exams to fillings and preventive care, we keep your teeth healthy and strong. Regular checkups help detect problems early before they become serious. Our preventive approach saves you time, money, and ensures a lifetime of healthy smiles for you and your entire family.',
-    price: '$50 - $300',
-    priceNote: 'varies by service',
-    color: 'from-green-500 to-green-600',
+    icon: Users,
+    imageSrc: '/FULLPROTEZ.png',
+    cardBackgroundSrc: '/protez.jpg',
+    title: 'Complete Dentures',
+    description: 'Restore comfort and confidence with custom complete dentures made for your mouth. Digital scanning improves fit, stability, and natural appearance for everyday use.',
+    priceOptions: [
+      { label: 'Single Arch Pricing', price: '750 €' },
+      
+    ],
+    priceNote: 'The cost approved for your planned treatment is fixed; no additional fees or hidden costs will be applied throughout the process.',
+    color: 'from-indigo-500 to-indigo-600',
   },
   {
-    icon: Users,
-    title: 'Complete Dentures',
-    description: 'Restore your confidence and chewing ability with custom-made complete dentures. Using advanced digital scanning and 3D manufacturing, we create dentures that fit perfectly and look completely natural. Our dentures provide superior comfort, stability, and aesthetics compared to traditional options. Whether you\'re replacing all upper, lower, or both sets of teeth, we ensure a custom fit for optimal function and appearance.',
-    price: '$1,200 - $2,000',
-    priceNote: 'per set',
-    color: 'from-indigo-500 to-indigo-600',
+    icon: Sparkles,
+    imageSrc: '/parlatma.png',
+    cardBackgroundSrc: '/whitening.jpeg',
+    title: 'Teeth Whitening',
+    description: 'We help you achieve a cleaner and whiter appearance in a short time by removing deep stains. Professional dental scaling is included.',
+    priceOptions: [
+      { label: 'All teeth', price: '190 €' },
+      
+    ],
+    priceNote: 'The cost approved for your planned treatment is fixed; no additional fees or hidden costs will be applied throughout the process.',
+    color: 'from-teal-500 to-cyan-600',
   },
 ];
 
 export default function ServicesPricing() {
+  const [touchedCard, setTouchedCard] = useState<number | null>(null);
+
   return (
-    <section id="services" className="py-20 px-4 relative overflow-hidden">
+    <section id="services" className="py-[50px] px-4 relative overflow-hidden">
       {/* Background Image with Overlay */}
       <div 
         className="absolute inset-0 z-0"
@@ -77,57 +129,106 @@ export default function ServicesPricing() {
         <div className="absolute inset-0 bg-white/95"></div>
       </div>
 
-      <div className="max-w-4xl mx-auto relative z-10">
+      <div className="max-w-[90rem] mx-auto relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Our Services & Pricing</h2>
-          <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Comprehensive dental solutions with transparent pricing. No hidden fees, just world-class care.
+          <h2 className="inline-block text-5xl md:text-6xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 transition-all duration-300 hover:scale-[1.03] hover:drop-shadow-[0_10px_28px_rgba(14,116,144,0.35)]">
+            Operations & Pricing
+          </h2>
+          <p className="text-xl md:text-2xl text-slate-600 max-w-6xl mx-auto">
+            <span className="block">
+              The prices quoted are <strong>all-inclusive</strong>. There will be no price increases or additional charges later.
+            </span>
+            <span className="block text-blue-900">
+              Payment can be made at the clinic on the day of your appointment; no prepayment is required.
+            </span>
           </p>
         </div>
 
         {/* Services List */}
-        <div className="space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {servicesWithPricing.map((service, index) => {
             const Icon = service.icon;
+            const isTouched = touchedCard === index;
             return (
               <div
                 key={index}
-                className="group relative"
+                className="group relative h-full"
+                onTouchStart={() => setTouchedCard(index)}
+                onTouchEnd={() => setTouchedCard(null)}
+                onTouchCancel={() => setTouchedCard(null)}
               >
-                <Card className="border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
-                  <div className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${service.color}`}></div>
+                <Card className="relative h-full border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+                  {service.cardBackgroundSrc ? (
+                    <div
+                      className="absolute inset-0 bg-cover bg-center opacity-30"
+                      style={{ backgroundImage: `url(${service.cardBackgroundSrc})` }}
+                    />
+                  ) : null}
+                  <div className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${service.color} z-10`}></div>
                   
-                  <CardContent className="p-8">
-                    <div className="flex gap-6 items-start">
+                  <CardContent className="relative z-10 p-3 md:p-6">
+                    <div className="flex flex-wrap gap-3 md:gap-4 items-start">
                       {/* Icon */}
-                      <div className={`w-16 h-16 rounded-lg bg-gradient-to-br ${service.color} flex items-center justify-center flex-shrink-0 shadow-lg`}>
-                        <Icon className="w-8 h-8 text-white" />
+                      <div className="w-11 h-11 md:w-14 md:h-14 rounded-lg bg-white border border-slate-200 flex items-center justify-center flex-shrink-0 shadow-lg overflow-hidden">
+                        {service.imageSrc ? (
+                          <Image
+                            src={service.imageSrc}
+                            alt={`${service.title} icon`}
+                            width={64}
+                            height={64}
+                            className="h-full w-full object-contain p-1 scale-[1.18] transition-all duration-300 hover:scale-[1.3] hover:drop-shadow-[0_10px_24px_rgba(14,116,144,0.4)]"
+                          />
+                        ) : (
+                          <Icon className="w-8 h-8 text-white" />
+                        )}
                       </div>
 
                       {/* Content */}
-                      <div className="flex-1">
-                        <h3 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+                      <div className="flex-1 min-w-0 basis-[220px]">
+                        <h3 className="text-2xl md:text-4xl lg:text-5xl font-bold text-black mb-2 md:mb-3">
                           {service.title}
                         </h3>
-                        <p className="text-slate-600 leading-relaxed mb-6 text-base">
+                        <p
+                          className={`text-black leading-snug md:leading-relaxed text-sm md:text-xl lg:text-2xl font-semibold overflow-hidden transition-all duration-300 ${
+                            isTouched ? 'mb-3 max-h-40 opacity-100' : 'mb-0 max-h-0 opacity-0'
+                          } md:mb-0 md:max-h-0 md:opacity-0 md:group-hover:mb-5 md:group-hover:max-h-40 md:group-hover:opacity-100`}
+                        >
                           {service.description}
                         </p>
 
                         {/* Price Section */}
-                        <div className="flex items-end gap-8 mb-6">
-                          <div>
-                            <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-1">
-                              Starting From
-                            </p>
-                            <div className="text-4xl md:text-5xl font-bold text-slate-900">
-                              {service.price}
-                            </div>
-                            <p className="text-sm text-slate-500 mt-1">{service.priceNote}</p>
+                        <div className="mb-2 md:mb-4">
+                          <div className="mb-2 flex flex-wrap items-start gap-1.5 md:mb-3 md:grid md:grid-cols-3 md:gap-3">
+                            {service.priceOptions.map((option) => (
+                              <div
+                                key={`${service.title}-${option.label}-${option.price}`}
+                                className="price-item inline-flex w-auto min-w-fit items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 md:w-full md:flex-col md:items-start md:gap-0 md:px-3 md:py-2"
+                              >
+                                {option.label ? (
+                                  <p className="price-item-label text-[11px] md:text-xl font-semibold text-black leading-tight">{option.label}</p>
+                                ) : null}
+                                <p className="price-item-price text-base md:text-2xl lg:text-3xl font-bold text-black md:mt-1">{option.price}</p>
+                              </div>
+                            ))}
                           </div>
+                          <p className="text-xs md:text-lg text-black mt-1 md:mt-2 font-semibold leading-snug line-clamp-2 md:line-clamp-none overflow-hidden md:overflow-visible">
+                            {service.priceNote}
+                          </p>
 
-                          <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-base h-auto">
-                            Book Now
-                          </Button>
+                          <div className="mt-2 md:mt-3 w-full flex justify-center">
+                            <Button
+                              asChild
+                              className="mx-auto translate-x-0 md:-translate-x-[24px] bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-xs md:px-6 md:py-4 md:text-sm h-auto"
+                            >
+                              <a
+                                href={WHATSAPP_LINK}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                Book Now
+                              </a>
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -138,24 +239,12 @@ export default function ServicesPricing() {
           })}
         </div>
 
-        {/* Payment Options */}
-        <div className="mt-16 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-8 border border-blue-200 shadow-md">
-          <h3 className="text-2xl font-bold text-slate-900 mb-6 text-center">Payment & Support Options</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center">
-              <h4 className="font-semibold text-slate-900 mb-2">Flexible Payment Plans</h4>
-              <p className="text-slate-600">Interest-free installments available for treatments over $500.</p>
-            </div>
-            <div className="text-center">
-              <h4 className="font-semibold text-slate-900 mb-2">Insurance Accepted</h4>
-              <p className="text-slate-600">We work with major dental insurance providers worldwide.</p>
-            </div>
-            <div className="text-center">
-              <h4 className="font-semibold text-slate-900 mb-2">Lifetime Warranty</h4>
-              <p className="text-slate-600">2-5 year warranties on all major treatments and materials.</p>
-            </div>
-          </div>
-        </div>
+        <p className="text-center mt-8">
+          <span className="inline-block text-blue-900 text-xl font-semibold transition-transform duration-300 hover:scale-105">
+            Payment can be made at the clinic on the day of your appointment; no prepayment is required.
+          </span>
+        </p>
+
       </div>
     </section>
   );

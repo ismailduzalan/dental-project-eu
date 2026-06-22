@@ -123,3 +123,92 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes dental-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes dental-float-medium {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-2deg);
+  }
+}
+
+.dental-float-slow {
+  animation: dental-float-slow 7s ease-in-out infinite;
+}
+
+.dental-float-medium {
+  animation: dental-float-medium 5.5s ease-in-out infinite;
+}
+
+.dental-tooth-glow {
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.dental-tooth-glow:hover {
+  transform: translateY(-2px) scale(1.05);
+  border-color: rgba(14, 165, 233, 0.5);
+  box-shadow:
+    0 0 0 2px rgba(14, 165, 233, 0.12),
+    0 8px 30px rgba(56, 189, 248, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dental-float-slow,
+  .dental-float-medium {
+    animation: none;
+  }
+}
+
+@keyframes dental-bg-wave {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(-18px, 6px, 0);
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+}
+
+@keyframes dental-bg-sparkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.dental-bg-wave {
+  animation: dental-bg-wave 6.5s ease-in-out infinite;
+}
+
+.dental-bg-sparkle {
+  animation: dental-bg-sparkle 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dental-bg-wave,
+  .dental-bg-sparkle {
+    animation: none;
+  }
+}

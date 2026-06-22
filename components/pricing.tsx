@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
+import { WHATSAPP_LINK } from '@/lib/whatsapp';
 
 const pricingPlans = [
   {
@@ -88,7 +89,13 @@ export default function Pricing() {
                   }`}
                   variant={plan.highlighted ? 'default' : 'outline'}
                 >
-                  <a href="#contact">Book Now</a>
+                  <a
+                    href={WHATSAPP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Book Now
+                  </a>
                 </Button>
               </CardContent>
             </Card>

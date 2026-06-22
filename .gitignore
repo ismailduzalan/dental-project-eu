@@ -3,9 +3,17 @@ __v0_runtime_loader.js
 __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
 
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*
+!.env.example
+
 # Common ignores
 node_modules/
 .next/
-.env*.local
 .DS_Store
 .vercel

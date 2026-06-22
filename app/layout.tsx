@@ -1,31 +1,15 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: 'SmilePerfect Dental Clinic - Expert Dental Care',
+  title: 'Magnahill Dental Clinic - Expert Dental Care',
   description: 'Professional dental services including implants, zirconia crowns, porcelain veneers, smile design, and root canal treatments. Trust our experienced team for your dental health.',
   generator: 'v0.app',
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: '/YAZISIZ_LOGO.png',
+    shortcut: '/YAZISIZ_LOGO.png',
+    apple: '/YAZISIZ_LOGO.png',
   },
 }
 
