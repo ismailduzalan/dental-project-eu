@@ -1,14 +1,19 @@
-'use client';
-
 import { Globe, TrendingDown, Heart } from 'lucide-react';
+
+const MEDICAL_TOURISM_IMAGE =
+  'https://images.unsplash.com/photo-1763965367801-aa7696a9ab33?auto=format&fit=crop&w=2200&q=80';
 
 export default function MedicalTourism() {
   return (
-    <section className="relative py-[50px] bg-gradient-to-b from-white to-blue-50">
+    <section
+      id="medical-tourism"
+      className="relative py-[50px] bg-gradient-to-b from-white to-blue-50"
+      aria-labelledby="medical-tourism-heading"
+    >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main heading */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 id="medical-tourism-heading" className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Dental Care Without Borders
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -20,13 +25,10 @@ export default function MedicalTourism() {
         <div className="relative mb-16 overflow-hidden rounded-3xl border border-white/20 shadow-2xl">
           <div
             className="absolute inset-0 bg-cover bg-center brightness-90"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1763965367801-aa7696a9ab33?auto=format&fit=crop&w=2200&q=80')",
-            }}
-          ></div>
-          <div className="absolute inset-0 bg-black/45"></div>
-          <div className="absolute inset-0 md:hidden bg-gradient-to-b from-black/70 via-black/55 to-black/70 backdrop-blur-[2px]"></div>
+            style={{ backgroundImage: `url('${MEDICAL_TOURISM_IMAGE}')` }}
+          />
+          <div className="absolute inset-0 bg-black/45" />
+          <div className="absolute inset-0 md:hidden bg-gradient-to-b from-black/70 via-black/55 to-black/70 backdrop-blur-[2px]" />
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 p-8 md:p-12 items-start">
             {/* Left side - Content */}

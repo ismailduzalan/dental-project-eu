@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, MapPin } from 'lucide-react';
+import { DENTAL_SERVICES } from '@/lib/services';
+import { CLINIC_ADDRESS_LINE, CLINIC_MAPS_URL } from '@/lib/clinic-info';
 import { CLINIC_PHONE_DISPLAY, CLINIC_PHONE_HREF, INSTAGRAM_HANDLE, INSTAGRAM_LINK, WHATSAPP_LINK } from '@/lib/whatsapp';
 
 export default function Footer() {
@@ -9,19 +11,18 @@ export default function Footer() {
   const quickLinks = [
     { label: 'Home', href: '#home' },
     { label: 'Services', href: '#services' },
+    { label: 'Our Clinic', href: '#our-clinic' },
+    { label: 'Medical Tourism', href: '#medical-tourism' },
     { label: 'About Us', href: '#about' },
-    { label: 'Pricing', href: '#pricing' },
+    { label: 'Reviews', href: '#reviews' },
+    { label: 'FAQ', href: '#faq' },
     { label: 'Contact', href: '#contact' },
   ];
 
-  const services = [
-    'Dental Implants',
-    'Zirconia Crowns',
-    'Porcelain Veneers',
-    'Smile Design',
-    'Root Canal Treatment',
-    'General Dentistry',
-  ];
+  const services = DENTAL_SERVICES.map((service) => ({
+    label: service.title,
+    href: `/${service.slug}`,
+  }));
 
   return (
     <footer className="bg-slate-900 text-slate-100">
@@ -35,6 +36,8 @@ export default function Footer() {
                 alt="Magnahill Dental logo"
                 width={40}
                 height={40}
+                sizes="40px"
+                loading="lazy"
                 className="w-10 h-10 rounded-full object-cover"
               />
               <span>Magnahill Dental</span>
@@ -50,7 +53,7 @@ export default function Footer() {
               <h4 className="mb-2 flex h-8 items-center font-semibold text-white md:mb-4 md:h-10">Quick Links</h4>
               <ul className="space-y-1.5 md:space-y-2">
                 {quickLinks.map((link) => (
-                  <li key={link.href}>
+                  <li key={link.label}>
                     <Link
                       href={link.href}
                       className="text-slate-400 hover:text-blue-400 transition-colors text-sm"
@@ -66,10 +69,10 @@ export default function Footer() {
               <h4 className="mb-2 flex h-8 items-center font-semibold text-white md:mb-4 md:h-10">Services</h4>
               <ul className="space-y-1.5 md:space-y-2">
                 {services.map((service) => (
-                  <li key={service}>
-                    <a href="#services" className="text-slate-400 hover:text-blue-400 transition-colors text-sm">
-                      {service}
-                    </a>
+                  <li key={service.href}>
+                    <Link href={service.href} className="text-slate-400 hover:text-blue-400 transition-colors text-sm">
+                      {service.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -87,13 +90,13 @@ export default function Footer() {
                 </a>
               </div>
               <a
-                href="https://www.google.com/maps/place/Kocatepe+Dental+Klinik+-+A%C4%9F%C4%B1z+ve+Di%C5%9F+Sa%C4%9Fl%C4%B1%C4%9F%C4%B1+Poliklini%C4%9Fi/@41.0508856,28.8973344,18z/data=!4m10!1m2!2m1!1skocatepe+di%C5%9F+klini%C4%9Fi!3m6!1s0x14cabb05feb15c29:0xc73fd80c11d04bdc!8m2!3d41.0510242!4d28.8972324!15sChZrb2NhdGVwZSBkacWfIGtsaW5pxJ9pWhgiFmtvY2F0ZXBlIGRpxZ8ga2xpbmnEn2mSAQ1kZW50YWxfY2xpbmljmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJzMVFsVjZUbTVPUjJjeVRGaENOR05YVmpGaVYwcG9Xa1JDVDJSR1JSQULgAQD6AQQIABA7!16s%2Fg%2F11s0xx4nwl?entry=ttu&g_ep=EgoyMDI2MDUwMi4wIKXMDSoASAFQAw%3D%3D"
+                href={CLINIC_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 text-slate-400 hover:text-blue-400 transition-colors"
               >
                 <MapPin className="w-4 h-4 mt-1 text-blue-400 flex-shrink-0" />
-                <p className="text-sm">Kocatepe, Kocatepe Cd. No:25/1, 34000 Bayrampaşa/İstanbul</p>
+                <p className="text-sm">{CLINIC_ADDRESS_LINE}</p>
               </a>
               <a
                 href={WHATSAPP_LINK}

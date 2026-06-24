@@ -65,10 +65,13 @@ export default function OurClinic() {
   }, [activeIndex, carouselApi, activeImages]);
 
   return (
-    <section id="our-clinic" className="py-[50px] px-4 bg-white">
+    <section id="our-clinic" className="py-[50px] px-4 bg-white" aria-labelledby="our-clinic-heading">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="inline-block text-5xl md:text-6xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 transition-all duration-300 hover:scale-[1.03] hover:drop-shadow-[0_10px_28px_rgba(14,116,144,0.35)]">
+          <h2
+            id="our-clinic-heading"
+            className="inline-block text-5xl md:text-6xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 transition-all duration-300 hover:scale-[1.03] hover:drop-shadow-[0_10px_28px_rgba(14,116,144,0.35)]"
+          >
             Our Clinic
           </h2>
         </div>

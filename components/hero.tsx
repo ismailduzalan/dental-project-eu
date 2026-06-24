@@ -1,21 +1,29 @@
+import SectionBackgroundImage from '@/components/section-background-image';
+
 export default function Hero() {
   return (
     <section
       id="home"
-      className="group relative z-0 flex min-h-0 items-center justify-center overflow-x-hidden bg-cover bg-center bg-no-repeat px-4 pb-5 pt-4 md:min-h-[calc(100vh-200px)] md:px-4 md:pb-0 md:pt-0"
-      style={{
-        backgroundImage: "url('/ucaklar.png')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
+      aria-labelledby="hero-heading"
+      className="group relative z-0 flex min-h-0 items-center justify-center overflow-x-hidden px-4 pb-5 pt-4 md:min-h-[calc(100vh-200px)] md:px-4 md:pb-0 md:pt-0"
     >
-      <div className="absolute inset-0 bg-black/30" />
+      <SectionBackgroundImage
+        src="/hero-dental-family.jpg"
+        priority
+        quality={95}
+        sizes="100vw"
+        imageClassName="object-[50%_55%] sm:object-[50%_58%] md:object-[50%_52%] lg:object-[50%_48%]"
+      />
+      <div className="absolute inset-0 z-[1] bg-black/25" />
 
       <div className="relative z-10 w-full max-w-4xl mx-auto text-center">
         <div className="mb-3 mt-0 flex w-full flex-col items-center text-center md:-mt-[40px] md:mb-44">
-          <h2 className="relative z-10 w-full text-center text-3xl font-black tracking-tight text-white drop-shadow-[0_8px_24px_rgba(15,23,42,0.65)] [line-height:1.08] sm:text-4xl md:whitespace-nowrap md:text-6xl md:leading-[0.95] lg:text-7xl">
+          <h1
+            id="hero-heading"
+            className="relative z-10 w-full text-center text-3xl font-black tracking-tight text-white drop-shadow-[0_8px_24px_rgba(15,23,42,0.65)] [line-height:1.08] sm:text-4xl md:whitespace-nowrap md:text-6xl md:leading-[0.95] lg:text-7xl"
+          >
             MAGNAHILL DENTAL CLINIC
-          </h2>
+          </h1>
           <p className="mt-1.5 inline-block rounded-lg bg-slate-900/35 px-2.5 py-0.5 text-sm font-medium text-white backdrop-blur-[1px] drop-shadow-[0_2px_8px_rgba(15,23,42,0.8)] md:mt-2 md:px-3 md:py-1 md:text-lg">
             İstanbul, Türkiye
           </p>

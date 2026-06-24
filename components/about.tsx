@@ -1,10 +1,10 @@
 export default function About() {
   return (
-    <section id="about" className="pt-[50px] pb-0 px-4 bg-white">
+    <section id="about" className="pt-[50px] pb-0 px-4 bg-white" aria-labelledby="about-heading">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">About Magnahill Dental</h2>
+            <h2 id="about-heading" className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">About Magnahill Dental</h2>
             <p className="text-lg text-slate-600 mb-4 leading-relaxed">
               Magnahill Dental, operating in the heart of Istanbul for seven years, offers premium solutions in oral and dental health with its expert team of physicians. Combining its seven years of established experience with the latest technological devices brought by digital dentistry, our clinic provides services with high precision in the fields of implants, zirconium crowns, and aesthetic dentistry.
             </p>
